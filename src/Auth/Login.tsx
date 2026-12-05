@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import API_BASE_URL from '../config/api'
 import './Auth.css'
 
 type AuraUser = {
@@ -30,7 +31,7 @@ function Login({ onSwitchToSignup, onLogin }: LoginProps) {
 
     try {
       const response = await fetch(
-        'http://localhost:5148/api/Auth/login',
+        `${API_BASE_URL}/api/Auth/login`,
         {
           method: 'POST',
           headers: {
@@ -55,16 +56,11 @@ function Login({ onSwitchToSignup, onLogin }: LoginProps) {
 
       storage.setItem('auraUser', JSON.stringify(data.user))
 
-      // alert(`Welcome to AURA, ${data.user.username}!`)
-
-      // // Next step: connect successful login to the AURA dashboard.
-      // window.location.reload()
-
       onLogin(data.user)
 
     } catch {
       setError(
-        'Unable to connect to AURA. Please check that the backend is running.'
+        'Unable to connect to AURA. Please check your internet connection and try again.'
       )
     } finally {
       setIsLoading(false)

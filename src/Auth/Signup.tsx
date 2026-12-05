@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import type { FormEvent } from 'react'
+import API_BASE_URL from '../config/api'
 import './Auth.css'
 
 type SignupProps = {
@@ -36,7 +37,7 @@ function Signup({ onSwitchToLogin }: SignupProps) {
 
     try {
       const response = await fetch(
-        'http://localhost:5148/api/Auth/register',
+        `${API_BASE_URL}/api/Auth/register`,
         {
           method: 'POST',
           headers: {
@@ -75,6 +76,7 @@ function Signup({ onSwitchToLogin }: SignupProps) {
       setEmail('')
       setPassword('')
       setConfirmPassword('')
+
     } catch (err) {
       setError(
         err instanceof Error

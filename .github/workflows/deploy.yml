@@ -35,6 +35,8 @@ jobs:
 
       - name: Build AURA
         run: npm run build
+        env:
+          VITE_API_URL: https://aura-app.runasp.net
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3

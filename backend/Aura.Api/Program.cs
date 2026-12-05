@@ -14,13 +14,16 @@ var connectionString = builder.Configuration
 builder.Services.AddDbContext<AuraDbContext>(options =>
     options.UseMySQL(connectionString!));
 
-// Configure CORS for the AURA React frontend
+// Configure CORS for AURA frontend
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AURAFrontend", policy =>
     {
         policy
-            .WithOrigins("http://localhost:5173")
+            .WithOrigins(
+                "http://localhost:5173",
+                "https://nidanaazshaikh.github.io"
+            )
             .AllowAnyHeader()
             .AllowAnyMethod();
     });

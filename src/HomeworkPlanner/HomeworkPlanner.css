@@ -1,0 +1,339 @@
+
+.homework-planner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px;
+  color: #25213b;
+  box-sizing: border-box;
+}
+
+.planner-header {
+  margin-bottom: 28px;
+}
+
+.planner-eyebrow {
+  margin: 0;
+  color: #8064d8;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.planner-header h1 {
+  margin: 8px 0;
+  color: #25213b;
+  font-size: clamp(28px, 4vw, 38px);
+}
+
+.planner-subtitle {
+  margin: 0;
+  color: #77738b;
+  line-height: 1.6;
+}
+
+.planner-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.planner-stat {
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #ece8f7;
+  border-radius: 18px;
+  box-shadow: 0 5px 18px #34265c08;
+}
+
+.planner-stat span {
+  display: block;
+  color: #77738b;
+  font-size: 13px;
+}
+
+.planner-stat strong {
+  display: block;
+  margin-top: 10px;
+  color: #30264a;
+  font-size: 30px;
+}
+
+/* Permanent Create Homework area */
+
+.planner-create-homework {
+  margin-bottom: 32px;
+}
+
+.planner-create-homework .school-sheet-create-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.planner-editor-area {
+  margin: 0 0 30px;
+}
+
+/* Saved homework list */
+
+.planner-saved-homework {
+  margin-top: 8px;
+}
+
+.planner-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 17px;
+}
+
+.planner-list-heading h2 {
+  margin: 7px 0 0;
+  color: #30264a;
+  font-size: 22px;
+}
+
+.planner-task-count {
+  padding: 7px 12px;
+  border: 1px solid #e8e0f6;
+  border-radius: 20px;
+  background: #f7f4ff;
+  color: #7051b5;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.planner-homework-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Each saved sheet component is one task card */
+
+.planner-homework-list .school-sheet-container {
+  max-width: 100%;
+  padding: 0;
+}
+
+.planner-homework-list .school-sheet-saved-card {
+  margin-bottom: 0;
+}
+
+/* Empty state */
+
+.planner-empty-state {
+  padding: 38px 22px;
+  border: 1px dashed #dcd2ef;
+  border-radius: 17px;
+  background: #fcfbff;
+  text-align: center;
+}
+
+.planner-empty-icon {
+  margin-bottom: 12px;
+  font-size: 34px;
+}
+
+.planner-empty-state h3 {
+  margin: 0 0 8px;
+  color: #30264a;
+  font-size: 17px;
+}
+
+.planner-empty-state p {
+  max-width: 390px;
+  margin: 0 auto;
+  color: #817990;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .homework-planner {
+    padding: 20px 14px;
+  }
+
+  .planner-stats {
+    gap: 8px;
+  }
+
+  .planner-stat {
+    padding: 14px 10px;
+  }
+
+  .planner-stat span {
+    font-size: 11px;
+  }
+
+  .planner-stat strong {
+    font-size: 24px;
+  }
+
+  .planner-list-heading h2 {
+    font-size: 19px;
+  }
+
+  .planner-create-homework {
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .planner-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* AURA Create Homework section */
+
+.planner-create-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin: 8px 0 28px;
+  padding: 24px;
+  border: 1px solid #e7def8;
+  border-radius: 19px;
+  background: linear-gradient(120deg, #fbf9ff, #f2edff);
+}
+
+.planner-create-eyebrow {
+  color: #8064d8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.planner-create-card h2 {
+  margin: 7px 0;
+  color: #30264a;
+  font-size: 22px;
+}
+
+.planner-create-card p {
+  margin: 0;
+  color: #77738b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.planner-create-button {
+  flex: 0 0 auto;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 11px;
+  background: #8064d8;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.planner-create-button:hover {
+  background: #6d50c5;
+  transform: translateY(-2px);
+}
+
+.planner-create-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}
+
+.planner-editor-area {
+  margin-bottom: 28px;
+  padding: 4px 18px 18px;
+  border: 1px solid #ece8f7;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+.planner-saved-homework {
+  margin-top: 30px;
+}
+
+.planner-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 17px;
+}
+
+.planner-list-heading .planner-eyebrow {
+  margin: 0;
+}
+
+.planner-list-heading h2 {
+  margin: 6px 0 0;
+  color: #30264a;
+  font-size: 22px;
+}
+
+.planner-task-count {
+  padding: 7px 12px;
+  border: 1px solid #e8e0f5;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #7454bd;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.planner-homework-list {
+  display: grid;
+  gap: 12px;
+}
+
+.planner-empty-state {
+  padding: 38px 20px;
+  border: 1px dashed #dcd4ee;
+  border-radius: 17px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.planner-empty-state .planner-empty-icon {
+  font-size: 32px;
+}
+
+.planner-empty-state h3 {
+  margin: 10px 0 7px;
+  color: #30264a;
+}
+
+.planner-empty-state p {
+  margin: 0;
+  color: #77738b;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .planner-create-card {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 19px;
+  }
+
+  .planner-create-button {
+    width: 100%;
+  }
+
+  .planner-editor-area {
+    padding: 4px 10px 12px;
+  }
+
+  .planner-list-heading h2 {
+    font-size: 19px;
+  }
+}

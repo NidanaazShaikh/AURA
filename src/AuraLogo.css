@@ -1,0 +1,41 @@
+.aura-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #6d28d9 100%);
+  border-radius: 20%;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+  flex-shrink: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aura-logo-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+}
+
+.aura-logo-svg {
+  width: 72%;
+  height: 72%;
+  overflow: visible;
+}
+
+/* Keyframe animation for the loading progress crossbar */
+@keyframes loadProgress {
+  0% {
+    transform: translateX(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(12px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 0.6;
+  }
+}
+
+.aura-progress-bar {
+  animation: loadProgress 2s ease-in-out infinite;
+}

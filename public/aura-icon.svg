@@ -1,0 +1,15 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="aura" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B69CFF"/>
+      <stop offset="100%" stop-color="#7552D9"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#17132B"/>
+  <path d="M12 49 L29 15 Q32 9 35 15 L52 49"
+        fill="none" stroke="url(#aura)"
+        stroke-width="6" stroke-linecap="round"/>
+  <path d="M22 38 H42" stroke="#E8DEFF"
+        stroke-width="4" stroke-linecap="round"/>
+</svg>

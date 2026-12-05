@@ -1,0 +1,669 @@
+
+/* =====================================================
+   AURA — AUTHENTICATION DESIGN
+   Purple | Lavender | Floral | Glassmorphism
+===================================================== */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+}
+* {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   1. MAIN BACKGROUND
+===================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 10px 10px;
+  overflow: hidden;
+
+
+  display: flex;
+  align-items: center;  
+  justify-content: center;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  background:
+    radial-gradient(ellipse at 10% 15%, #a98bd8 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 15%, #8865bd 0%, transparent 45%),
+    radial-gradient(ellipse at 15% 90%, #8061b3 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 85%, #b39add 0%, transparent 45%),
+    linear-gradient(135deg, #24143f, #493078, #7251ad, #a58bd3);
+}
+
+/* =====================================================
+   2. BACKGROUND LIGHT AND ATMOSPHERE
+===================================================== */
+
+.auth-background-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 255, 255, 0.10),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 18% 80%,
+      rgba(215, 187, 255, 0.12),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(236, 216, 255, 0.12),
+      transparent 32%
+    ),
+    repeating-linear-gradient(
+      125deg,
+      transparent 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 3px,
+      transparent 9px
+    );
+}
+
+/* =====================================================
+   3. FLORAL BACKGROUND TEXTURE
+===================================================== */
+
+.auth-page::before,
+.auth-page::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+
+  width: 430px;
+  height: 430px;
+
+  border-radius: 50%;
+  opacity: 0.48;
+  mix-blend-mode: screen;
+
+  filter: blur(1px);
+}
+
+/* Left floral pattern */
+
+.auth-page::before {
+  top: 1%;
+  left: -155px;
+
+  background:
+    /* Main petals */
+    radial-gradient(
+      ellipse 43px 125px at 50% 22%,
+      rgba(250, 235, 255, 0.95),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 43px 125px at 50% 78%,
+      rgba(218, 192, 255, 0.95),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 125px 43px at 22% 50%,
+      rgba(244, 226, 255, 0.95),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 125px 43px at 78% 50%,
+      rgba(210, 183, 255, 0.95),
+      transparent 78%
+    ),
+
+    /* Diagonal petals */
+    radial-gradient(
+      ellipse 43px 115px at 30% 30%,
+      rgba(235, 212, 255, 0.95),
+      transparent 78%
+    ),
+
+    /* Glowing flower centre */
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 244, 255, 1) 0 4%,
+      rgba(220, 190, 255, 0.8) 9%,
+      transparent 20%
+    );
+
+  transform: rotate(-18deg);
+  animation: floralFloatLeft 10s ease-in-out infinite alternate;
+}
+
+/* Right floral pattern */
+
+.auth-page::after {
+  width: 470px;
+  height: 470px;
+
+  right: -170px;
+  bottom: -135px;
+
+  background:
+    radial-gradient(
+      ellipse 43px 125px at 50% 22%,
+      rgba(250, 235, 255, 0.95),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 43px 125px at 50% 78%,
+      rgba(218, 192, 255, 0.95),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 125px 43px at 22% 50%,
+      rgba(244, 226, 255, 0.95),
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 125px 43px at 78% 50%,
+      rgba(210, 183, 255, 0.95),
+      transparent 78%
+    ),
+
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 244, 255, 1) 0 4%,
+      rgba(220, 190, 255, 0.8) 9%,
+      transparent 20%
+    );
+
+  transform: rotate(22deg);
+  animation: floralFloatRight 10s ease-in-out infinite alternate;
+}
+
+/* Floral movement */
+
+@keyframes floralFloatLeft {
+  from {
+    transform: translateY(0) rotate(-18deg);
+  }
+
+  to {
+    transform: translateY(-24px) rotate(-8deg);
+  }
+}
+
+@keyframes floralFloatRight {
+  from {
+    transform: translateY(0) rotate(22deg);
+  }
+
+  to {
+    transform: translateY(20px) rotate(32deg);
+  }
+}
+
+/* =====================================================
+   4. LOGIN LAYOUT
+===================================================== */
+
+.auth-layout {
+  width: 100%;
+  max-width: 470px;
+
+  position: relative;
+  z-index: 2;
+
+  display: block;
+  margin: auto;
+}
+
+/* =====================================================
+   5. GLASS LOGIN CARD
+===================================================== */
+
+.auth-card {
+  width: 100%;
+  max-width: 470px;
+
+  padding: 48px 46px 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  position: relative;
+  z-index: 2;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 28px;
+
+  background: rgba(255, 255, 255, 0.93);
+
+  box-shadow:
+    0 30px 90px rgba(20, 9, 45, 0.28),
+    0 8px 25px rgba(255, 255, 255, 0.10);
+
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  animation: auraCardEnter 0.8s ease both;
+}
+
+@keyframes auraCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =====================================================
+   6. AURA BRANDING
+===================================================== */
+
+.auth-brand {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.auth-logo {
+  width: 62px;
+  height: 62px;
+
+  margin: 0 auto 13px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 19px;
+
+  background: linear-gradient(
+    135deg,
+    #6540bd,
+    #9875e8 65%,
+    #c0a8ff
+  );
+
+  color: white;
+  font-size: 34px;
+  font-weight: 800;
+
+  box-shadow:
+    0 10px 25px rgba(111, 73, 193, 0.28),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+.auth-brand h1 {
+  margin: 0;
+
+  color: #39245e;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 6px;
+}
+
+.auth-brand p {
+  margin: 7px 0 0;
+
+  color: #91849f;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+
+/* =====================================================
+   7. FORM ELEMENTS
+===================================================== */
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.auth-card form > label:not(.auth-remember),
+.auth-password-heading label {
+  display: block;
+  width: 100%;
+  color: #493a60;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  align-self: flex-start;
+  margin: 0;
+}
+
+.auth-password-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 10px;
+}
+
+.auth-password-heading label {
+  color: #493a60;
+  font-size: 14px;
+  font-weight: 700;
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: left;
+}
+
+.auth-password-heading .auth-text-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 0;
+  margin: 0;
+}
+
+.auth-card form > input,  
+.auth-password-field input {
+  width: 100%;
+  min-height: 49px;
+
+  padding: 2px 12px;
+  
+  border: 1px solid #e8e0f1;
+  border-radius: 12px;
+
+  background: #faf8fd;
+  color: #35264b;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.auth-card input::placeholder {
+  color: #aaa0b7;
+}
+
+.auth-card input:hover {
+  border-color: #d4c3ed;
+}
+
+.auth-card input:focus {
+  border-color: #8962db;
+  background: #fff; 
+
+  box-shadow: 0 0 0 4px rgba(137, 98, 219, 0.10);
+}
+
+/* =====================================================
+   8. PASSWORD FIELD
+===================================================== */
+
+.auth-password-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-top: 25px;
+}
+
+.auth-text-button,
+.auth-password-field button,
+.auth-switch button {
+  border: none;
+  background: none;
+
+  color: #8056d5;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.auth-text-button:hover,
+.auth-switch button:hover {
+  color: #5834a6;
+  text-decoration: underline;
+}
+
+.auth-password-field {
+  position: relative;
+}
+
+.auth-password-field input {
+  padding-right: 68px;
+}
+
+.auth-password-field button {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+/* =====================================================
+   9. REMEMBER ME
+===================================================== */
+
+.auth-remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 8px 0 12px;
+
+  color: #71657f;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.auth-remember input {
+  width: 15px;
+  height: 15px;
+
+  accent-color: #8056d5;
+  cursor: pointer;
+}
+
+/* =====================================================
+   10. SIGN IN BUTTON
+===================================================== */
+
+.auth-submit {
+  min-height: 51px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(
+    110deg,
+    #7049c7,
+    #946be1,
+    #a17be9
+  );
+
+  color: white;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(118, 80, 217, 0.22);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+
+  box-shadow: 0 12px 25px rgba(118, 80, 217, 0.32);
+}
+
+.auth-submit:active {
+  transform: translateY(0);
+}
+
+.auth-submit span {
+  margin-left: 8px;
+}
+
+/* =====================================================
+   11. ACCOUNT SWITCH
+===================================================== */
+
+.auth-switch {
+  margin-top: 25px;
+
+  text-align: center;
+  color: #81798d;
+  font-size: 12px;
+}
+
+.auth-switch button {
+  margin-left: 5px;
+  font-size: 12px;
+}
+
+/* =====================================================
+   12. FOOTER AND ERRORS
+===================================================== */
+
+.auth-footer {
+  margin-top: 28px;
+  padding-top: 18px;
+
+  border-top: 1px solid #eee8f6;
+
+  color: #a096aa;
+  font-size: 10px;
+  text-align: center;
+}
+
+.auth-error {
+  margin: 4px 0;
+
+  color: #c43d55;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =====================================================
+   13. RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 520px) {
+  .auth-page {
+    padding: 18px;
+  }
+
+  .auth-layout {
+    max-width: 420px;
+  }
+
+  .auth-card {
+    padding: 36px 25px 30px;
+    border-radius: 23px;
+  }
+
+  .auth-brand {
+    margin-bottom: 29px;
+  }
+
+  .auth-brand h1 {
+    font-size: 27px;
+  }
+  
+  .auth-page::before {
+    width: 300px;
+    height: 300px;
+    left: -150px;
+  }
+
+  .auth-page::after {
+    width: 320px;
+    height: 320px;
+    right: -170px;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-page {
+    padding: 12px;
+  }
+
+  .auth-card {
+    padding: 30px 19px 25px;
+  }
+
+  .auth-heading h2 {
+    font-size: 23px;
+  }
+}
+
+/* =====================================================
+   14. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth login page entrance */
+.auth-page {
+  animation: authFadeIn 1.2s ease-out both;
+}
+
+@keyframes authFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.auth-card {
+  animation: cardFadeIn 1.4s ease-out both;
+  animation-delay: 0.2s;
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,1109 @@
+
+.school-sheet-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 8px 0 28px;
+  color: #25213b;
+  box-sizing: border-box;
+}
+
+/* Headings */
+
+.school-sheet-heading {
+  margin-bottom: 22px;
+}
+
+.school-sheet-eyebrow {
+  color: #8064d8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.school-sheet-heading h2 {
+  margin: 8px 0;
+  color: #30264a;
+  font-size: clamp(25px, 4vw, 32px);
+}
+
+.school-sheet-heading p {
+  margin: 0;
+  color: #77738b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Saved homework cards */
+
+.school-sheet-saved-card {
+  overflow: hidden;
+  margin-bottom: 18px;
+  background: #ffffff;
+  border: 1px solid #ece8f7;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px #34265c08;
+}
+
+.school-sheet-card-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 14px;
+  padding: 18px 21px;
+  border: none;
+  background: #ffffff;
+  color: #30264a;
+  text-align: left;
+  cursor: pointer;
+}
+
+.school-sheet-card-toggle:hover {
+  background: #fcfaff;
+}
+
+.school-sheet-card-icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 13px;
+  background: #f2edff;
+  font-size: 21px;
+}
+
+.school-sheet-card-heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+
+.school-sheet-card-heading strong {
+  color: #30264a;
+  font-size: 15px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.school-sheet-card-heading small {
+  color: #817990;
+  font-size: 12px;
+}
+
+.school-sheet-chevron {
+  flex: 0 0 auto;
+  color: #8064d8;
+  font-size: 25px;
+  line-height: 1;
+}
+
+.school-sheet-expanded {
+  padding: 18px 20px 20px;
+  border-top: 1px solid #eee9f7;
+  background: #fdfcff;
+}
+
+/* Aligned saved sheet information */
+
+.school-sheet-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.school-sheet-summary > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid #eee9f7;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.school-sheet-summary strong {
+  color: #817990;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.school-sheet-summary span {
+  color: #30264a;
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Saved table */
+
+.school-sheet-saved-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d2e3e9;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.school-sheet-saved-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #514b68;
+  font-size: 12px;
+}
+
+.school-sheet-saved-table th,
+.school-sheet-saved-table td {
+  padding: 11px 10px;
+  border: 1px solid #d2e3e9;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.school-sheet-saved-table th {
+  background: #d5eaf2;
+  color: #17445b;
+  font-weight: 700;
+  text-align: center;
+}
+
+.school-sheet-saved-table th:first-child,
+.school-sheet-saved-table td:first-child {
+  width: 9%;
+  text-align: center;
+}
+
+.school-sheet-saved-table th:nth-child(2),
+.school-sheet-saved-table td:nth-child(2) {
+  width: 21%;
+}
+
+.school-sheet-saved-table th:nth-child(3),
+.school-sheet-saved-table td:nth-child(3) {
+  width: 35%;
+}
+
+.school-sheet-saved-table th:nth-child(4),
+.school-sheet-saved-table td:nth-child(4) {
+  width: 35%;
+}
+
+/* Saved photo and description */
+
+.school-sheet-saved-photo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.school-sheet-saved-photo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px;
+  border: 1px solid #e7def8;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #6b559d;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.school-sheet-saved-photo img {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.school-sheet-saved-description {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ece8f7;
+  border-radius: 10px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.school-sheet-saved-description strong {
+  color: #51436f;
+  font-size: 12px;
+}
+
+.school-sheet-saved-description p {
+  margin: 7px 0 0;
+  color: #514b68;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Saved card actions */
+
+.school-sheet-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.school-sheet-card-actions button {
+  min-height: 40px;
+  padding: 10px 14px;
+  border: 1px solid #e5ddf5;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #7051b5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.school-sheet-card-actions button:hover {
+  border-color: #8064d8;
+  background: #f6f2ff;
+}
+
+.school-sheet-card-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.school-sheet-card-actions .school-sheet-card-delete {
+  border-color: #f0d9dd;
+  color: #b44d5d;
+}
+
+.school-sheet-card-actions .school-sheet-card-delete:hover {
+  background: #fff2f4;
+}
+
+/* Editor */
+
+.school-sheet-editor {
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #ece8f7;
+  border-radius: 20px;
+  box-shadow: 0 5px 22px #34265c08;
+}
+
+.school-sheet-editor > h3 {
+  margin: 0;
+  color: #30264a;
+  font-size: 18px;
+}
+
+.school-sheet-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.school-sheet-fields label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 9px;
+  color: #514b68;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.school-sheet-fields input,
+.school-sheet-fields select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 13px;
+  border: 1px solid #ded7ef;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #30264a;
+  font: inherit;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.school-sheet-fields input:focus,
+.school-sheet-fields select:focus {
+  border-color: #8064d8;
+  box-shadow: 0 0 0 3px #8064d81a;
+}
+
+/* Subject table editor */
+
+.school-sheet-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 25px 0 14px;
+}
+
+.school-sheet-table-heading h3 {
+  margin: 0;
+  color: #30264a;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.school-sheet-table-heading button {
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #8064d8;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.school-sheet-table-heading button:hover {
+  background: #6d50c5;
+}
+
+.school-sheet-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #d2e3e9;
+  border-radius: 9px;
+}
+
+.school-sheet-input-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.school-sheet-input-table th {
+  padding: 12px 9px;
+  border: 1px solid #d2e3e9;
+  background: #d5eaf2;
+  color: #17445b;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.school-sheet-input-table td {
+  padding: 7px;
+  border: 1px solid #d2e3e9;
+  background: #ffffff;
+  vertical-align: middle;
+}
+
+.school-sheet-input-table th:first-child,
+.school-sheet-input-table td:first-child {
+  width: 9%;
+}
+
+.school-sheet-input-table th:nth-child(2),
+.school-sheet-input-table td:nth-child(2) {
+  width: 21%;
+}
+
+.school-sheet-input-table th:nth-child(3),
+.school-sheet-input-table td:nth-child(3) {
+  width: 35%;
+}
+
+.school-sheet-input-table th:nth-child(4),
+.school-sheet-input-table td:nth-child(4) {
+  width: 35%;
+}
+
+.school-sheet-input-table textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #25213b;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.school-sheet-input-table textarea:focus {
+  outline: none;
+  border-color: #a995e5;
+  background: #fbfaff;
+}
+
+.school-sheet-row-number {
+  color: #17445b;
+  font-size: 13px;
+  text-align: center;
+}
+
+.school-sheet-row-remove {
+  display: block;
+  margin: 5px auto 0;
+  padding: 3px 8px;
+  border: 1px solid #f0d9dd;
+  border-radius: 5px;
+  background: #fff5f6;
+  color: #b44d5d;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.school-sheet-row-remove:hover {
+  background: #ffe8eb;
+}
+
+.school-sheet-row-remove:disabled {
+  visibility: hidden;
+}
+
+/* Photo attachment controls */
+
+.school-sheet-photo-control {
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px dashed #c9b9ed;
+  border-radius: 14px;
+  background: #faf8ff;
+}
+
+.school-sheet-photo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.school-sheet-photo-heading h3 {
+  margin: 0;
+  color: #30264a;
+  font-size: 16px;
+}
+
+.school-sheet-photo-heading p {
+  margin: 6px 0 0;
+  color: #817990;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.school-sheet-photo-icon {
+  display: grid;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #ded3f5;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #7454bd;
+  font-size: 23px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.school-sheet-photo-icon:hover {
+  border-color: #8064d8;
+  background: #f1ebff;
+  transform: translateY(-2px);
+}
+
+.school-sheet-photo-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #eae3f7;
+}
+
+.school-sheet-photo-options button {
+  padding: 10px 13px;
+  border: 1px solid #e3daf4;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #7051b5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.school-sheet-photo-options button:hover {
+  background: #f2edff;
+}
+
+.school-sheet-photo-options .school-sheet-photo-remove {
+  border-color: #f0d9dd;
+  color: #b44d5d;
+}
+
+.school-sheet-photo-options .school-sheet-photo-remove:hover {
+  background: #fff2f4;
+}
+
+.school-sheet-photo-attached {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  color: #28734a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.school-sheet-photo-attached img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: 1px solid #e7def8;
+  border-radius: 9px;
+}
+
+.school-sheet-photo-description-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 16px;
+  color: #514b68;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.school-sheet-photo-description-field textarea {
+  width: 100%;
+  min-height: 85px;
+  padding: 12px;
+  border: 1px solid #ded7ef;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #30264a;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.school-sheet-photo-description-field textarea:focus {
+  border-color: #8064d8;
+  box-shadow: 0 0 0 3px #8064d81a;
+}
+
+/* Editor action buttons */
+
+.school-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.school-sheet-actions button {
+  flex: 1;
+  min-width: 135px;
+  min-height: 45px;
+  padding: 11px 15px;
+  border: 1px solid #8064d8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #7454bd;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.school-sheet-actions button:hover {
+  transform: translateY(-2px);
+  background: #f6f2ff;
+}
+
+.school-sheet-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none;
+}
+
+.school-sheet-actions .school-sheet-done {
+  border-color: #8064d8;
+  background: #8064d8;
+  color: #ffffff;
+}
+
+.school-sheet-actions .school-sheet-done:hover {
+  background: #6d50c5;
+}
+
+/* Printable A4 school sheet */
+
+.school-sheet-paper {
+  display: block;
+  width: 210mm;
+  min-width: 210mm;
+  min-height: 297mm;
+  height: auto;
+  margin: 0 auto;
+  padding: 15mm;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+  box-shadow: 0 5px 30px #25213b18;
+}
+
+.school-sheet-paper-header {
+  display: grid;
+  grid-template-columns: 65px minmax(0, 1fr) 65px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin: 0 0 34px;
+}
+
+.school-sheet-paper-header img {
+  display: block;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.school-sheet-paper-header > div {
+  min-width: 0;
+  text-align: center;
+}
+
+.school-sheet-paper-header h1 {
+  margin: 0 0 5px;
+  color: #003366;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.school-sheet-paper-header span {
+  color: #003366;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.school-sheet-paper-header > div > div {
+  width: 75%;
+  height: 2px;
+  margin: 7px auto 0;
+  background: #003366;
+}
+
+/* Printable details */
+
+.school-sheet-paper-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: start;
+  align-items: start;
+  column-gap: 35px;
+  row-gap: 15px;
+  width: 100%;
+  margin: 30px 0;
+}
+
+.school-sheet-paper-details p {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* Printable original four-column table */
+
+.school-sheet-paper table.school-sheet-output-table {
+  display: table;
+  width: 100%;
+  min-width: 0;
+  margin: 20px 0 0;
+  padding: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+}
+
+.school-sheet-output-table thead {
+  display: table-header-group;
+}
+
+.school-sheet-output-table tbody {
+  display: table-row-group;
+}
+
+.school-sheet-output-table tr {
+  display: table-row;
+}
+
+.school-sheet-output-table th,
+.school-sheet-output-table td {
+  display: table-cell;
+  padding: 10px 8px;
+  border: 0.6px solid #003366;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: left;
+  vertical-align: top;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.school-sheet-output-table th {
+  background: #d5eaf2;
+  color: #003366;
+  font-weight: 700;
+  text-align: center;
+}
+
+.school-sheet-output-table th:nth-child(1),
+.school-sheet-output-table td:nth-child(1) {
+  width: 7%;
+  text-align: center;
+}
+
+.school-sheet-output-table th:nth-child(2),
+.school-sheet-output-table td:nth-child(2) {
+  width: 19%;
+}
+
+.school-sheet-output-table th:nth-child(3),
+.school-sheet-output-table td:nth-child(3) {
+  width: 37%;
+}
+
+.school-sheet-output-table th:nth-child(4),
+.school-sheet-output-table td:nth-child(4) {
+  width: 37%;
+}
+
+.school-sheet-output-table .school-sheet-output-subject {
+  font-weight: 700;
+}
+
+/* Printable attached photo and its description */
+
+.school-sheet-paper-photo {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 22px 0 0;
+  padding: 0;
+  text-align: center;
+}
+
+.school-sheet-paper-photo img {
+  display: inline-block;
+  max-width: 100%;
+  max-height: 150mm;
+  object-fit: contain;
+}
+
+.school-sheet-paper-photo-description {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #b7c8d8;
+  color: #111111;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.school-sheet-paper-photo-description strong {
+  color: #003366;
+}
+
+.school-sheet-paper-photo-description p {
+  margin: 5px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Hidden capture area */
+
+.school-sheet-capture-wrapper {
+  position: fixed;
+  top: 0;
+  left: -10000px;
+  width: 210mm;
+  height: auto;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.school-sheet-capture-wrapper .school-sheet-paper {
+  width: 210mm;
+  min-width: 210mm;
+  min-height: 297mm;
+  margin: 0;
+}
+
+/* Preview overlay */
+
+.school-sheet-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  background: #f1eff6;
+}
+
+.school-sheet-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid #e7e2ef;
+}
+
+.school-sheet-preview-toolbar strong {
+  color: #30264a;
+  font-size: 14px;
+}
+
+.school-sheet-preview-toolbar button {
+  padding: 9px 15px;
+  border: none;
+  border-radius: 9px;
+  background: #8064d8;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.school-sheet-preview-scroll {
+  display: block;
+  flex: 1;
+  width: 100%;
+  overflow: auto;
+  padding: 28px 16px;
+  box-sizing: border-box;
+}
+
+.school-sheet-preview-scroll .school-sheet-paper {
+  margin: 0 auto;
+}
+
+/* Photo preview overlay */
+
+.school-sheet-photo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #181324c9;
+}
+
+.school-sheet-photo-preview-box {
+  position: relative;
+  width: min(650px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.school-sheet-photo-preview-box h3 {
+  margin: 0 30px 18px;
+  color: #30264a;
+}
+
+.school-sheet-photo-preview-box img {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.school-sheet-photo-preview-description {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 10px;
+  background: #faf8ff;
+  text-align: left;
+}
+
+.school-sheet-photo-preview-description strong {
+  color: #51436f;
+  font-size: 12px;
+}
+
+.school-sheet-photo-preview-description p {
+  margin: 7px 0 0;
+  color: #514b68;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.school-sheet-photo-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f1edfa;
+  color: #51436f;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .school-sheet-container {
+    padding: 8px 0 22px;
+  }
+
+  .school-sheet-card-toggle {
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .school-sheet-expanded {
+    padding: 15px 12px;
+  }
+
+  .school-sheet-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .school-sheet-card-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .school-sheet-card-actions button {
+    min-height: 42px;
+  }
+
+  .school-sheet-editor {
+    padding: 17px;
+  }
+
+  .school-sheet-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .school-sheet-photo-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .school-sheet-photo-options button {
+    min-height: 42px;
+  }
+
+  .school-sheet-actions {
+    flex-direction: column;
+  }
+
+  .school-sheet-actions button {
+    width: 100%;
+  }
+
+  .school-sheet-preview-scroll {
+    padding: 15px 8px;
+  }
+
+  .school-sheet-preview-scroll .school-sheet-paper {
+    margin: 0;
+  }
+
+  .school-sheet-preview-toolbar {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .school-sheet-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .school-sheet-card-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .school-sheet-photo-options {
+    grid-template-columns: 1fr;
+  }
+
+  .school-sheet-paper-header {
+    grid-template-columns: 45px minmax(0, 1fr) 45px;
+    gap: 7px;
+  }
+
+  .school-sheet-paper-header img {
+    width: 43px;
+    height: 43px;
+  }
+
+  .school-sheet-paper-header h1 {
+    font-size: 18px;
+  }
+
+  .school-sheet-paper-details {
+    column-gap: 12px;
+  }
+
+  .school-sheet-paper-details p {
+    font-size: 11px;
+  }
+}

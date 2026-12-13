@@ -15,6 +15,8 @@ type AuraUser = {
   email: string
 }
 
+type ActiveView = 'dashboard' | 'homework' | 'calendar' | 'ai' | 'pdf'
+
 const features = [
   {
     icon: '📚',
@@ -41,7 +43,6 @@ const features = [
     color: 'green',
   },
 ]
-
 
 function AuraIntro() {
   return (
@@ -79,33 +80,34 @@ function AuraIntro() {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            
-                   {/* The glowing middle bar of the A */}
-             <path
+
+            {/* The glowing middle bar of the A */}
+            <path
               className="aura-ribbon-middle"
               d="M 38 65 L 79 65"
               fill="none"
               stroke="#ad7ad6"
               strokeWidth="2"
               strokeLinecap="round"
-             />
+            />
 
-                   {/* A bright shine that travels along the middle bar */}
-             <path
+            {/* A bright shine that travels along the middle bar */}
+            <path
               className="aura-ribbon-shine"
               d="M 38 65 L 81 65"
               fill="none"
               stroke="#ffffff"
               strokeWidth="2"
               strokeLinecap="round"
-             />
-
+            />
           </svg>
         </div>
 
         <div className="aura-wordmark">
           <span className="aura-name">AURA</span>
-          <span className="aura-tagline">Advanced User Resource Assistant</span>
+          <span className="aura-tagline">
+            Advanced User Resource Assistant
+          </span>
         </div>
 
         <div className="aura-loader" aria-hidden="true">
@@ -116,10 +118,7 @@ function AuraIntro() {
   )
 }
 
-function App() { 
-  
-  type ActiveView = 'dashboard' | 'homework' | 'calendar' | 'ai' | 'pdf'
-   
+function App() {
   const [showIntro, setShowIntro] = useState(true)
   const [activeView, setActiveView] = useState<ActiveView>('dashboard')
 
@@ -128,23 +127,60 @@ function App() {
   const [showUserDetails, setShowUserDetails] = useState(false)
 
   const [currentUser, setCurrentUser] = useState<AuraUser | null>(() => {
-  const savedUser =
-    localStorage.getItem('auraUser') ||
-    sessionStorage.getItem('auraUser')
+    const savedUser =
+      localStorage.getItem('auraUser') ||
+      sessionStorage.getItem('auraUser')
 
-  return savedUser ? JSON.parse(savedUser) as AuraUser : null
-})
+    return savedUser ? JSON.parse(savedUser) as AuraUser : null
+  })
 
-const handleLogout = () => {
-  localStorage.removeItem('auraUser')
-  sessionStorage.removeItem('auraUser')
+  // Navigate to an AURA screen and save it in browser history.
+  const navigateTo = (view: ActiveView): void => {
+    window.history.pushState(
+      { auraView: view },
+      '',
+      `${window.location.pathname}${window.location.search}#${view}`
+    )
 
-  setCurrentUser(null)
-  setActiveView('dashboard')
-  setAuthView('login')
-  setShowAccountMenu(false)
-  setShowUserDetails(false)
-}
+    setActiveView(view)
+  }
+
+  // Handle the browser or phone Back and Forward buttons.
+  useEffect(() => {
+    if (!currentUser) return
+
+    // Set the dashboard as the starting AURA history entry.
+    window.history.replaceState(
+      { auraView: 'dashboard' },
+      '',
+      `${window.location.pathname}${window.location.search}#dashboard`
+    )
+
+    const handlePopState = (event: PopStateEvent) => {
+      const previousView = event.state?.auraView as ActiveView | undefined
+
+      setActiveView(previousView || 'dashboard')
+    }
+
+    window.addEventListener('popstate', handlePopState)
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+    }
+  }, [currentUser])
+
+  const handleLogout = () => {
+    localStorage.removeItem('auraUser')
+    sessionStorage.removeItem('auraUser')
+
+    setCurrentUser(null)
+    setActiveView('dashboard')
+    setAuthView('login')
+    setShowAccountMenu(false)
+    setShowUserDetails(false)
+  }
+
+  // Intro screen timer.
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setShowIntro(false)
@@ -158,222 +194,153 @@ const handleLogout = () => {
   }
 
   if (!currentUser) {
-  if (authView === 'signup') {
+    if (authView === 'signup') {
+      return (
+        <Signup
+          onSwitchToLogin={() => setAuthView('login')}
+        />
+      )
+    }
+
     return (
-      <Signup
-        onSwitchToLogin={() => setAuthView('login')}
+      <Login
+        onSwitchToSignup={() => setAuthView('signup')}
+        onLogin={(user) => setCurrentUser(user)}
       />
     )
   }
 
-  return (
-    <Login
-      onSwitchToSignup={() => setAuthView('signup')}
-      onLogin={(user) => setCurrentUser(user)}
-    />
-  )
-}
-
+  // Homework Planner screen.
   if (activeView === 'homework') {
+    return (
+      <div className="homework-page">
+        <HomeworkPlanner />
+      </div>
+    )
+  }
+
+  // AI Assistant screen.
+  if (activeView === 'ai') {
+    return (
+      <div className="homework-page">
+        <AIAssistant />
+      </div>
+    )
+  }
+
+  // PDF Tools screen.
+  if (activeView === 'pdf') {
+    return (
+      <div className="homework-page">
+        <PDFTools />
+      </div>
+    )
+  }
+
+  // Calendar screen.
+  if (activeView === 'calendar') {
+    return (
+      <div className="homework-page">
+        <Calendar />
+      </div>
+    )
+  }
+
+  // Dashboard.
   return (
-    <div className="homework-page">
-      <button
-        type="button"
-        onClick={() => setActiveView('dashboard')}
-        style={{
-          margin: '20px',
-          padding: '10px 16px',
-          borderRadius: '10px',
-          border: '1px solid #ded7ef',
-          background: '#ffffff',
-          cursor: 'pointer',
-        }}
-      >
-        ← Back to Dashboard
-      </button>
+    <div className="app-layout">
 
-      <HomeworkPlanner />
-    </div>
-  )
-}
-
- if (activeView === 'ai') {
-  return (
-    <div className="homework-page">
-      <button
-        type="button"
-        onClick={() => setActiveView('dashboard')}
-        style={{
-          margin: '20px',
-          padding: '10px 16px',
-          borderRadius: '10px',
-          border: '1px solid #ded7ef',
-          background: '#ffffff',
-          cursor: 'pointer',
-        }}
-      >
-        ← Back to Dashboard
-      </button>
-
-      <AIAssistant />
-    </div>
-  )
-}
- 
-if (activeView === 'pdf') {
-  return (
-    <div className="homework-page">
-      <button
-        type="button"
-        onClick={() => setActiveView('dashboard')}
-        style={{
-          margin: '20px',
-          padding: '10px 16px',
-          borderRadius: '10px',
-          border: '1px solid #ded7ef',
-          background: '#ffffff',
-          cursor: 'pointer',
-        }}
-      >
-        ← Back to Dashboard
-      </button>
-
-      <PDFTools />
-    </div>
-  )
-}
-
- 
-if (activeView === 'calendar') {
-  return (
-    <div className="homework-page">
-      <button
-        type="button"
-        onClick={() => setActiveView('dashboard')}
-        style={{
-          margin: '20px',
-          padding: '10px 16px',
-          borderRadius: '10px',
-          border: '1px solid #ded7ef',
-          background: '#ffffff',
-          cursor: 'pointer',
-        }}
-      >
-        ← Back to Dashboard
-      </button>
-
-      <Calendar />
-    </div>
-  )
-}
-
-  
-return (
-  <div className="app-layout">
-
-    {/* Purple flowering tree background */}
-    <div className="flower-layer" aria-hidden="true">
-
-      <svg
-        className="aura-tree"
-        viewBox="0 0 420 700"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Main tree trunk */}
-        <path
-          d="M 210 700 C 195 570 225 460 205 340 C 195 270 170 220 130 170"
-          fill="none"
-          stroke="#8060ad"
-          strokeWidth="24"
-          strokeLinecap="round"
-        />
-
-        {/* Tree branches */}
-        <g
-          fill="none"
-          stroke="#9675bd"
-          strokeWidth="11"
-          strokeLinecap="round"
+      {/* Purple flowering tree background */}
+      <div className="flower-layer" aria-hidden="true">
+        <svg
+          className="aura-tree"
+          viewBox="0 0 420 700"
+          xmlns="http://www.w3.org/2000/svg"
         >
-          <path d="M 205 430 C 150 360 95 340 35 300" />
-          <path d="M 205 350 C 260 280 315 250 390 210" />
-          <path d="M 185 290 C 140 220 100 190 65 130" />
-          <path d="M 210 330 C 230 240 240 170 225 90" />
-          <path d="M 210 470 C 280 410 335 390 390 350" />
-          <path d="M 205 510 C 150 450 100 430 45 420" />
-        </g>
+          {/* Main tree trunk */}
+          <path
+            d="M 210 700 C 195 570 225 460 205 340 C 195 270 170 220 130 170"
+            fill="none"
+            stroke="#8060ad"
+            strokeWidth="24"
+            strokeLinecap="round"
+          />
 
-        {/* Smaller branches */}
-        <g
-          fill="none"
-          stroke="#ad91ce"
-          strokeWidth="5"
-          strokeLinecap="round"
-        >
-          <path d="M 110 350 L 95 275 L 60 245" />
-          <path d="M 290 270 L 310 190 L 355 155" />
-          <path d="M 140 225 L 115 155 L 90 115" />
-          <path d="M 235 180 L 275 125 L 300 80" />
-          <path d="M 320 390 L 350 325 L 385 300" />
-        </g>
-
-        {/* Purple blossoms */}
-        {[
-          [35, 300], [60, 245], [95, 275],
-          [390, 210], [355, 155], [310, 190],
-          [65, 130], [90, 115], [225, 90],
-          [300, 80], [390, 350], [385, 300],
-          [45, 420], [150, 360], [275, 125],
-        ].map(([x, y], index) => (
-          <g key={index} transform={`translate(${x} ${y})`}>
-            <circle cx="0" cy="-9" r="8" fill="#c7a4f4" />
-            <circle cx="9" cy="0" r="8" fill="#b68ae9" />
-            <circle cx="0" cy="9" r="8" fill="#d8bdf8" />
-            <circle cx="-9" cy="0" r="8" fill="#a77bdf" />
-            <circle cx="0" cy="0" r="5" fill="#f5e5ff" />
+          {/* Tree branches */}
+          <g
+            fill="none"
+            stroke="#9675bd"
+            strokeWidth="11"
+            strokeLinecap="round"
+          >
+            <path d="M 205 430 C 150 360 95 340 35 300" />
+            <path d="M 205 350 C 260 280 315 250 390 210" />
+            <path d="M 185 290 C 140 220 100 190 65 130" />
+            <path d="M 210 330 C 230 240 240 170 225 90" />
+            <path d="M 210 470 C 280 410 335 390 390 350" />
+            <path d="M 205 510 C 150 450 100 430 45 420" />
           </g>
-        ))}
-      </svg>
 
-      {/* Falling petals */}
-      <span className="flower flower-one">✿</span>
-      <span className="flower flower-two">❀</span>
-      <span className="flower flower-three">✾</span>
-      <span className="flower flower-four">✿</span>
-      <span className="flower flower-five">❀</span>
-      <span className="flower flower-six">✾</span>
-      <span className="flower flower-seven">✿</span>
-      <span className="flower flower-eight">❀</span>
+          {/* Smaller branches */}
+          <g
+            fill="none"
+            stroke="#ad91ce"
+            strokeWidth="5"
+            strokeLinecap="round"
+          >
+            <path d="M 110 350 L 95 275 L 60 245" />
+            <path d="M 290 270 L 310 190 L 355 155" />
+            <path d="M 140 225 L 115 155 L 90 115" />
+            <path d="M 235 180 L 275 125 L 300 80" />
+            <path d="M 320 390 L 350 325 L 385 300" />
+          </g>
 
-    </div>
+          {/* Purple blossoms */}
+          {[
+            [35, 300], [60, 245], [95, 275],
+            [390, 210], [355, 155], [310, 190],
+            [65, 130], [90, 115], [225, 90],
+            [300, 80], [390, 350], [385, 300],
+            [45, 420], [150, 360], [275, 125],
+          ].map(([x, y], index) => (
+            <g key={index} transform={`translate(${x} ${y})`}>
+              <circle cx="0" cy="-9" r="8" fill="#c7a4f4" />
+              <circle cx="9" cy="0" r="8" fill="#b68ae9" />
+              <circle cx="0" cy="9" r="8" fill="#d8bdf8" />
+              <circle cx="-9" cy="0" r="8" fill="#a77bdf" />
+              <circle cx="0" cy="0" r="5" fill="#f5e5ff" />
+            </g>
+          ))}
+        </svg>
 
-    {/* Your existing sidebar stays unchanged */}
-    <aside className="sidebar">
+        {/* Falling petals */}
+        <span className="flower flower-one">✿</span>
+        <span className="flower flower-two">❀</span>
+        <span className="flower flower-three">✾</span>
+        <span className="flower flower-four">✿</span>
+        <span className="flower flower-five">❀</span>
+        <span className="flower flower-six">✾</span>
+        <span className="flower flower-seven">✿</span>
+        <span className="flower flower-eight">❀</span>
+      </div>
 
-        
+      {/* Sidebar */}
+      <aside className="sidebar">
         <div className="brand">
           <span className="brand-icon">A</span>
           <span>AURA</span>
         </div>
 
-        {/* <div className="brand">
-          <span className="brand-icon">
-          <AuraLogo size={40} />
-          </span>
-          <span>AURA</span>
-</div> */}
-
         <p className="nav-heading">WORKSPACE</p>
 
         
-
 <nav className="navigation">
   <a
     className="nav-link active"
     href="#dashboard"
     onClick={(event) => {
       event.preventDefault()
-      setActiveView('dashboard')
+      navigateTo('dashboard')
     }}
   >
     <span>⌂</span> Dashboard
@@ -384,7 +351,7 @@ return (
     href="#homework"
     onClick={(event) => {
       event.preventDefault()
-      setActiveView('homework')
+      navigateTo('homework')
     }}
   >
     <span>📚</span> Homework
@@ -395,7 +362,7 @@ return (
     href="#calendar"
     onClick={(event) => {
       event.preventDefault()
-      setActiveView('calendar')
+      navigateTo('calendar')
     }}
   >
     <span>📅</span> Calendar
@@ -406,7 +373,7 @@ return (
     href="#ai-tools"
     onClick={(event) => {
       event.preventDefault()
-      setActiveView('ai')
+      navigateTo('ai')
     }}
   >
     <span>✦</span> AI Tools
@@ -417,75 +384,75 @@ return (
     href="#pdf-tools"
     onClick={(event) => {
       event.preventDefault()
-      setActiveView('pdf')
+      navigateTo('pdf')
     }}
   >
     <span>📄</span> PDF Tools
   </a>
 </nav>
 
-           
-<div className="sidebar-bottom">
-  <p className="workspace-label">YOUR WORKSPACE</p>
+        <div className="sidebar-bottom">
+          <p className="workspace-label">YOUR WORKSPACE</p>
 
-  <div className="account-profile">
-    <button
-      type="button"
-      className="profile-trigger"
-      onClick={() => {
-        setShowAccountMenu(!showAccountMenu)
-        setShowUserDetails(false)
-      }}
-    >
-      <div className="profile-avatar">
-        {currentUser?.username?.charAt(0).toUpperCase()}
-      </div>
+          <div className="account-profile">
+            <button
+              type="button"
+              className="profile-trigger"
+              onClick={() => {
+                setShowAccountMenu(!showAccountMenu)
+                setShowUserDetails(false)
+              }}
+            >
+              <div className="profile-avatar">
+                {currentUser?.username?.charAt(0).toUpperCase()}
+              </div>
 
-      <div className="account-details">
-        <strong>{currentUser?.username}</strong>
-      </div>
-    </button>
+              <div className="account-details">
+                <strong>{currentUser?.username}</strong>
+              </div>
+            </button>
 
-    {showAccountMenu && (
-      <div className="account-menu">
-        <button
-          type="button"
-          onClick={() => setShowUserDetails(!showUserDetails)}
-        >
-          <span>👤</span> User Details
-        </button>
+            {showAccountMenu && (
+              <div className="account-menu">
+                <button
+                  type="button"
+                  onClick={() => setShowUserDetails(!showUserDetails)}
+                >
+                  <span>👤</span> User Details
+                </button>
 
-        {showUserDetails && (
-          <div className="user-details-panel">
-            <strong>{currentUser?.username}</strong>
-            <p>{currentUser?.email}</p>
+                {showUserDetails && (
+                  <div className="user-details-panel">
+                    <strong>{currentUser?.username}</strong>
+                    <p>{currentUser?.email}</p>
+                  </div>
+                )}
+
+                <button type="button" onClick={handleLogout}>
+                  <span>⇄</span> Switch User
+                </button>
+
+                <div className="account-menu-divider" />
+
+                <button
+                  type="button"
+                  className="logout-option"
+                  onClick={handleLogout}
+                >
+                  <span>↪</span> Logout
+                </button>
+              </div>
+            )}
           </div>
-        )}
-
-        <button type="button" onClick={handleLogout}>
-          <span>⇄</span> Switch User
-        </button>
-
-        <div className="account-menu-divider" />
-
-        <button
-          type="button"
-          className="logout-option"
-          onClick={handleLogout}
-        >
-          <span>↪</span> Logout
-        </button>
-      </div>
-    )}
-  </div>
-</div>
-
+        </div>
       </aside>
 
       <main className="main-content" id="dashboard">
         <header className="topbar">
           <span className="breadcrumb">Workspace / Dashboard</span>
-          <span className="status"><span /> Your workspace</span>
+          <span className="status">
+            <span /> Your workspace
+          </span>
         </header>
 
         <section className="welcome">
@@ -497,34 +464,34 @@ return (
         </section>
 
         <section className="quick-section">
-      
           <div className="feature-grid">
-             {features.map((feature) => (
-          <article
-              className="feature-card"
-              key={feature.title}
-              onClick={() => {
-                const views: Record<string, ActiveView> = {
-                   'Homework Planner': 'homework',
-                   'AI Assistant': 'ai',
-                   'PDF Tools': 'pdf',
-                   'Calendar': 'calendar',
+            {features.map((feature) => (
+              <article
+                className="feature-card"
+                key={feature.title}
+                onClick={() => {
+                  const views: Record<string, ActiveView> = {
+                    'Homework Planner': 'homework',
+                    'AI Assistant': 'ai',
+                    'PDF Tools': 'pdf',
+                    'Calendar': 'calendar',
                   }
-                 setActiveView(views[feature.title])
-                }}
-      style={{ cursor: 'pointer' }}
-    >
-         <div className={`feature-icon ${feature.color}`}>
-           {feature.icon}
-         </div>
 
-            <h3>{feature.title}</h3>
-            <p>{feature.description}</p>
-            <span className="card-arrow">↗</span>
-            </article>
-           ))}
-         </div>
-   </section>
+                  navigateTo(views[feature.title])
+                }}
+                style={{ cursor: 'pointer' }}
+              >
+                <div className={`feature-icon ${feature.color}`}>
+                  {feature.icon}
+                </div>
+
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+                <span className="card-arrow">↗</span>
+              </article>
+            ))}
+          </div>
+        </section>
 
         <section className="getting-started">
           <div className="start-symbol">✦</div>

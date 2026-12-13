@@ -82,7 +82,13 @@ function loadHomework(): Homework[] {
 
 export default function HomeworkPlanner() {
   const [homework, setHomework] = useState<Homework[]>(loadHomework);
-  const [showNewEditor, setShowNewEditor] = useState(false);
+    const [showNewEditor, setShowNewEditor] = useState(() => {
+    try {
+      return localStorage.getItem("aura-homework-draft-new") !== null;
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     try {

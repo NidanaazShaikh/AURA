@@ -14,7 +14,7 @@ var connectionString = builder.Configuration
 builder.Services.AddDbContext<AuraDbContext>(options =>
     options.UseMySQL(connectionString!));
 
-// Configure CORS for AURA frontend
+// Configure CORS for the AURA React frontend
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AURAFrontend", policy =>

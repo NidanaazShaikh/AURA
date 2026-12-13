@@ -71,11 +71,8 @@ const createRow = (): SheetRow => ({
 const formatDate = (date: string) => {
   if (!date) return "";
 
-  return new Date(`${date}T00:00:00`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  const [year, month, day] = date.split("-");
+  return `${day}/${month}/${year}`;
 };
 
 const formatDay = (date: string) => {

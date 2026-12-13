@@ -723,26 +723,28 @@
 
 /* Printable details */
 
+/* Printable date, class, day and section layout */
+
 .school-sheet-paper-details {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  justify-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  justify-content: space-between;
   align-items: start;
-  column-gap: 35px;
-  row-gap: 15px;
+  column-gap: 370px;
+  row-gap: 18px;
   width: 100%;
   margin: 30px 0;
+  box-sizing: border-box;
 }
 
 .school-sheet-paper-details p {
-  display: block;
   width: 100%;
   margin: 0;
   padding: 0;
   color: #111111;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.6;
   text-align: left;
   white-space: nowrap;
 }
@@ -1105,5 +1107,59 @@
 
   .school-sheet-paper-details p {
     font-size: 11px;
+  }
+}
+
+/* Keep saved homework content within the card */
+.school-sheet-saved-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.school-sheet-expanded {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Tables scroll inside their own containers */
+.school-sheet-saved-table-wrap,
+.school-sheet-table-scroll {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  box-sizing: border-box;
+}
+
+.school-sheet-saved-table,
+.school-sheet-input-table {
+  max-width: 100%;
+}
+
+/* Prevent long text from stretching saved cards */
+.school-sheet-summary,
+.school-sheet-summary > div,
+.school-sheet-card-heading,
+.school-sheet-saved-description {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .school-sheet-expanded {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .school-sheet-saved-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

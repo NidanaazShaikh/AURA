@@ -337,3 +337,79 @@
     font-size: 19px;
   }
 }
+
+/* Mobile and desktop: align all statistics numbers */
+.planner-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.planner-stat span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.planner-stat strong {
+  margin-top: 8px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .planner-stat {
+    min-height: 132px;
+    padding: 14px 8px;
+  }
+
+  .planner-stat span {
+    min-height: 48px;
+    font-size: 11px;
+  }
+
+  .planner-stat strong {
+    font-size: 24px;
+  }
+}
+
+/* Prevent saved homework cards from expanding the mobile page */
+.planner-homework-list {
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.planner-homework-list > * {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.planner-homework-list .school-sheet-container {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.planner-homework-list .school-sheet-saved-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+  .planner-homework-list,
+  .planner-homework-list > *,
+  .planner-homework-list .school-sheet-container {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

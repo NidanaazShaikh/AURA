@@ -16,12 +16,6 @@
   margin: 0 auto;
 }
 
-.ai-header h1{
-  margin: 8px 0;
-  color: #25213b;
-  font-size: clamp(28px, 4vw, 38px);
-}
-
 .ai-label {
   color: #8063d8;
   font-size: 12px;
@@ -33,6 +27,7 @@
   margin: 10px 0 8px;
   font-size: 32px;
   font-weight: 750;
+  color: #25213b;
 }
 
 .ai-header p {
@@ -88,6 +83,7 @@
   margin: 0 0 10px;
   font-size: 27px;
   letter-spacing: -0.6px;
+  color: #25213b;
 }
 
 .ai-welcome p {

@@ -30,6 +30,13 @@
   width: 100%;
   max-width: 1030px;
   margin: 0 auto 32px;
+
+}
+
+.pdf-header h1{
+  margin: 8px 0;
+  color: #25213b;
+  font-size: clamp(28px, 4vw, 38px);
 }
 
 .pdf-eyebrow {

@@ -16,6 +16,12 @@
   margin: 0 auto 32px;
 }
 
+.calendar-header h1{
+  margin: 8px 0;
+  color: #25213b;
+  font-size: clamp(28px, 4vw, 38px);
+} 
+
 .calendar-eyebrow {
   color: #8063d8;
   font-size: 12px;
